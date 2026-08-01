@@ -1,0 +1,108 @@
+:root {
+    --bg-main: #0a0e17;
+    --bg-card: #121824;
+    --border-color: #262f41;
+    --accent-color: #00f0ff;
+    --text-muted: #8fa0dd;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-main);
+    color: #ffffff;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.app-header {
+    background: var(--bg-card);
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--accent-color);
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+.tagline { font-size: 14px; color: var(--text-muted); }
+
+.arena-container { display: flex; flex: 1; overflow: hidden; }
+
+.editor-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid var(--border-color);
+    background: #161b26;
+}
+
+.tabs {
+    display: flex;
+    background: #111622;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 15px;
+    background: transparent;
+    border: none;
+    color: #7a8ba3;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.tab-btn:hover { color: #ffffff; background: rgba(255,255,255,0.02); }
+
+.tab-btn.active {
+    color: #ffffff;
+    background: #161b26;
+}
+#tab-html.active { border-bottom: 3px solid #e34f26; }
+#tab-css.active { border-bottom: 3px solid #1572b6; }
+#tab-js.active { border-bottom: 3px solid #f7df1e; }
+
+.editor-panel { display: none; flex: 1; flex-direction: column; }
+.editor-panel.active { display: flex; }
+
+.panel-info {
+    background: #1f293d;
+    padding: 10px 20px;
+    font-size: 13px;
+    color: #cbd5e1;
+    border-bottom: 1px solid var(--border-color);
+    line-height: 1.4;
+}
+
+textarea {
+    flex: 1;
+    width: 100%;
+    background: #131722;
+    color: #a7f3d0;
+    border: none;
+    padding: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 15px;
+    line-height: 1.6;
+    resize: none;
+    outline: none;
+}
+
+.preview-section { flex: 1; display: flex; flex-direction: column; background: #0f131a; padding: 20px; }
+.preview-header { font-size: 14px; font-weight: bold; color: var(--text-muted); margin-bottom: 15px; display: flex; align-items: center; }
+.preview-header::before { content: ''; display: inline-block; width: 8px; height: 8px; background: #00ff66; border-radius: 50%; margin-right: 8px; box-shadow: 0 0 8px #00ff66; }
+.preview-window { flex: 1; background: #eaedf1; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+iframe { width: 100%; height: 100%; border: none; }
