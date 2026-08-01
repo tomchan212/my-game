@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Code Arena - 網頁三劍客終極速成班</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="logo">⚡ CODE ARENA</div>
+        <div class="tagline">💡 左右對照：切換 HTML / CSS / JS 分頁，大膽改代碼，右邊會即時變身！</div>
+    </header>
+
+    <div class="arena-container">
+        <div class="editor-section">
+            
+            <div class="tabs">
+                <button class="tab-btn active" id="tab-html" onclick="switchTab('html')">🔴 HTML (骨架結構)</button>
+                <button class="tab-btn" id="tab-css" onclick="switchTab('css')">🔵 CSS (外觀樣式)</button>
+                <button class="tab-btn" id="tab-js" onclick="switchTab('js')">🟡 JS (互動靈魂)</button>
+            </div>
+
+            <div id="panel-html" class="editor-panel active">
+                <div class="panel-info">📢 認識 HTML：&lt;!DOCTYPE&gt;開場、&lt;html&gt;外牆、&lt;head&gt;大腦、&lt;body&gt;舞台！試下改 <body> 內嘅字！</div>
+                <textarea id="code-html" spellcheck="false" oninput="updatePreview()"><!DOCTYPE html>
+
+<html>
+<head>
+    <title>我的第一個網頁</title>
+</head>
+
+<body>
+    <div class="card" id="myCard">
+        <h1>🚀 AI 創世神實驗室</h1>
+        <p>我是 Wai Chun，我依家喺 body 舞台表演緊！</p>
+        
+        <div class="counter-box">
+            <p>今日修煉功德：<span id="score">0</span></p>
+        </div>
+
+        <input type="text" id="nameInput" placeholder="輸入你組員的名字...">
+        <button id="actionBtn">⚡ 執行高壓電擊</button>
+    </div>
+</body>
+</html></textarea>
+            </div>
+
+            <div id="panel-css" class="editor-panel">
+                <div class="panel-info">🎨 認識 CSS：用「選擇器」抓取 HTML 元素，更改顏色（color）和形狀（padding/border）！</div>
+                <textarea id="code-css" spellcheck="false" oninput="updatePreview()">/* 🔵 CSS：網頁的外觀與排版 */
+
+/* 1. 選擇器：抓取整張卡片 */
+.card {
+    background-color: #121824; /* 背景變深藍 */
+    color: #ffffff;            /* 文字變白色 */
+    padding: 35px;             /* 內邊距(留白) */
+    border-radius: 20px;       /* 圓角邊框 */
+    border: 2px solid #00f0ff; /* 賽博朋克藍色邊框 */
+    box-shadow: 0 10px 30px rgba(0, 240, 255, 0.2);
+    text-align: center;
+}
+
+/* 2. 選擇器：抓取標題 h1 */
+h1 {
+    color: #00ff66;            /* 標題變螢光綠 */
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+/* 3. 選擇器：抓取按鈕 button */
+button {
+    background: linear-gradient(45deg, #ff0055, #00f0ff);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.2s;          /* 動畫平滑時間 */
+}
+
+/* 滑鼠指住按鈕時放大 */
+button:hover {
+    transform: scale(1.08);
+}</textarea>
+            </div>
+
+            <div id="panel-js" class="editor-panel">
+                <div class="panel-info">⚡ 認識 JS：用 getElementById「DOM操作」抓按鈕，用 addEventListener 建立點擊互動！</div>
+                <textarea id="code-js" spellcheck="false" oninput="updatePreview()">// 🟡 JS：網頁的互動與邏輯
+
+// 1. DOM 操作：搵出網頁上的物件
+const btn = document.getElementById('actionBtn');
+const scoreSpan = document.getElementById('score');
+const input = document.getElementById('nameInput');
+const card = document.getElementById('myCard');
+
+let count = 0; // 變數：用嚟儲存功德分數
+
+// 2. 事件監聽：當有人點擊按鈕時執行以下動作
+btn.addEventListener('click', () => {
+    
+    count = count + 1;           // 每次撳掣，分數加 1
+    scoreSpan.innerText = count; // 將新分數即時顯示喺網頁上
+    
+    // 攞取輸入框裡面嘅名，如果冇打字就叫神秘人
+    const targetName = input.value || "神秘人";
+    
+    // 讓卡片產生震動動效
+    card.style.transform = "scale(0.95) rotate(2deg)";
+    setTimeout(() => {
+        card.style.transform = "scale(1) rotate(0deg)";
+    }, 100);
+    
+    console.log(targetName + " 成功增加了 1 功德！");
+});</textarea>
+            </div>
+        </div>
+
+        <div class="preview-section">
+            <div class="preview-header">👀 瀏覽器即時畫面 (Live Preview)</div>
+            <div class="preview-window">
+                <iframe id="preview-iframe"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
